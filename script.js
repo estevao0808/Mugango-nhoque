@@ -1,8 +1,52 @@
+
 let carrinho = [];
+let toastTimer;
+
+function mostrarNotificacao(nome) {
+    let toast = document.getElementById("mugango-toast");
+
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "mugango-toast";
+
+        toast.innerHTML = `
+            <div class="toast-icone">✓</div>
+            <div class="toast-conteudo">
+                <strong>Adicionado ao pedido!</strong>
+                <span class="toast-mensagem"></span>
+                <small>Seu pedido está ficando delicioso!</small>
+            </div>
+        `;
+
+        document.body.appendChild(toast);
+    }
+
+    toast.querySelector(".toast-mensagem").textContent =
+        nome + " foi adicionado com sucesso.";
+
+    clearTimeout(toastTimer);
+    toast.classList.remove("toast-saindo");
+
+    requestAnimationFrame(() => {
+        toast.classList.add("toast-visivel");
+    });
+
+    toastTimer = setTimeout(() => {
+        toast.classList.add("toast-saindo");
+
+        setTimeout(() => {
+            toast.classList.remove(
+                "toast-visivel",
+                "toast-saindo"
+            );
+        }, 400);
+    }, 3500);
+}
 
 function adicionar(nome, preco) {
-
-    let item = carrinho.find(produto => produto.nome === nome);
+    let item = carrinho.find(
+        produto => produto.nome === nome
+    );
 
     if (item) {
         item.quantidade++;
@@ -15,13 +59,13 @@ function adicionar(nome, preco) {
     }
 
     atualizarCarrinho();
-
-    alert(nome + " adicionado ao pedido!");
+    mostrarNotificacao(nome);
 }
 
 function remover(nome) {
-
-    let item = carrinho.find(produto => produto.nome === nome);
+    let item = carrinho.find(
+        produto => produto.nome === nome
+    );
 
     if (item) {
         item.quantidade--;
@@ -37,7 +81,6 @@ function remover(nome) {
 }
 
 function atualizarCarrinho() {
-
     let area = document.getElementById("carrinho");
     let totalArea = document.getElementById("total");
 
@@ -50,7 +93,6 @@ function atualizarCarrinho() {
     }
 
     carrinho.forEach(item => {
-
         let subtotal = item.preco * item.quantidade;
 
         total += subtotal;
@@ -75,13 +117,14 @@ function atualizarCarrinho() {
 }
 
 function finalizarPedido() {
-
     if (carrinho.length === 0) {
-        alert("Adicione algum produto primeiro!");
+        mostrarNotificacao("Adicione algum produto primeiro!");
         return;
     }
 
-    let mensagem = "Olá! Gostaria de fazer uma encomenda:\n\n";
+    let mensagem =
+        "Olá! Gostaria de fazer uma encomenda:\n\n";
+
     let total = 0;
 
     carrinho.forEach(item => {
@@ -95,7 +138,8 @@ Subtotal: R$ ${subtotal.toFixed(2).replace(".", ",")}
 `;
     });
 
-    mensagem += `Total: R$ ${total.toFixed(2).replace(".", ",")}`;
+    mensagem +=
+        `Total: R$ ${total.toFixed(2).replace(".", ",")}`;
 
     let telefone = "5535999393677";
 
