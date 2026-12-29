@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -171,16 +172,18 @@ nav a:hover {
     position: relative;
 }
 
+/* FOTOS DOS NHOQUES */
+
 .foto-recheado {
-    background-image: url(
-        "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800"
-    );
+    background-image: url("https://izekesillatok.hu/uploads/recipe/33/gnocchi-hussal-toltve-fekvo-1x1.webp");
+    background-size: cover;
+    background-position: center;
 }
 
 .foto-tradicional {
-    background-image: url(
-        "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800"
-    );
+    background-image: url("https://cloudfront-us-east-1.images.arcpublishing.com/artear/IBWQM6I4BNBLXIHXEI45SKTQ74.jpg");
+    background-size: cover;
+    background-position: center;
 }
 
 .foto span {
@@ -341,6 +344,91 @@ footer small {
     color: #a99589;
 }
 
+/* NOTIFICAÇÃO MUGANGO */
+
+#mugango-toast {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translate(-50%, -25px);
+
+    width: calc(100% - 32px);
+    max-width: 390px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: #35150f;
+    color: white;
+    padding: 19px;
+    border-radius: 16px;
+
+    border: 1px solid rgba(229, 174, 80, 0.45);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        visibility 0.35s;
+}
+
+#mugango-toast.toast-visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+#mugango-toast.toast-saindo {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+}
+
+.toast-icone {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e5ae50;
+    color: #35150f;
+
+    border-radius: 50%;
+
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.toast-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.toast-conteudo strong {
+    color: #e5ae50;
+    font-size: 15px;
+}
+
+.toast-mensagem {
+    font-size: 13px;
+    color: white;
+}
+
+.toast-conteudo small {
+    font-size: 11px;
+    color: #d8bdb0;
+}
+
 /* CELULAR */
 
 @media (max-width: 650px) {
@@ -379,4 +467,10 @@ footer small {
     .foto {
         height: 210px;
     }
+
+    #mugango-toast {
+        top: 15px;
+        padding: 15px;
+    }
 }
+
